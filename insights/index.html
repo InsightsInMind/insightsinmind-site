@@ -8,6 +8,6 @@ permalink: /insights/
 <section class="band"><div class="in">
 {% if site.posts.size > 0 %}<div class="topics" role="group" aria-label="Filter by topic"><button type="button" aria-pressed="true" data-t="">All topics</button>{% for t in site.data.topics %}{% assign n = site.posts | where: "topic", t[0] %}{% if n.size > 0 %}<button type="button" aria-pressed="false" data-t="{{ t[0] }}">{{ t[1] }}</button>{% endif %}{% endfor %}</div>
 {% assign years = site.posts | group_by_exp: "p", "p.date | date: '%Y'" %}{% for y in years %}<div class="yr"><h2 class="year">{{ y.name }}</h2>{% for p in y.items %}{% include row.html post=p %}{% endfor %}</div>{% endfor %}
-{% else %}<div class="feat"><div><h2>Start with the report check</h2><p class="lead">Five questions to help you decide whether a report can be trusted.</p><div class="acts"><a class="btn dark" href="/report-check.html">Take the report check</a></div></div></div>{% endif %}
+{% else %}<div class="feat"><div><h2>Start with the report check</h2><p class="lead">Five questions that show whether a report has earned your trust.</p><div class="acts"><a class="btn dark" href="/report-check.html">Take the report check</a></div></div></div>{% endif %}
 </div></section>
 <script>{const b=[...document.querySelectorAll('.topics button')];b.forEach(x=>x.onclick=()=>{b.forEach(y=>y.setAttribute('aria-pressed',y===x));document.querySelectorAll('.yr').forEach(y=>{let k=0;y.querySelectorAll('.row').forEach(r=>{r.hidden=!!x.dataset.t&&r.dataset.topic!==x.dataset.t;k+=!r.hidden});y.hidden=!k})})}</script>

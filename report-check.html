@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Can you trust this report?"
-description: "Five yes-or-no questions to help you decide whether a business report can be trusted, and what to look at first if it can't."
+description: "Five yes-or-no questions that show how far you can trust a business report, and what to look at first if you can't."
 permalink: /report-check.html
 ---
 <section class="band navy sub"><div class="in"><h1>Can you trust the report in front of you?</h1><p>Think of one report your team relies on. Answer five questions about it. Your answers stay on this page and are not saved or sent.</p></div></section>
@@ -13,8 +13,8 @@ const say=(t,x)=>{$('rc-title').textContent=t;$('rc-text').textContent=x};
 const show=()=>{let a=0,n=0;L.forEach(l=>{const v=l.querySelector('input:checked')?.value;l.querySelector('.fix').hidden=v!=='no';if(v){a++;if(v==='no')n++}});
 const done=a===5,good=n<3;$('rc-acts').hidden=!done;A.hidden=!done;
 if(!done)say(a?`${a} of 5 answered`:'Your assessment',a?'Answer the rest to see your assessment.':'Answer the five questions above to see it here.');
-else if(good){say('You have a good handle on this report',n?`The foundations look solid, and the ${n===1?'suggestion':'suggestions'} above will help you tighten up the rest. Keep asking the tough questions, and check whether the other reports you rely on meet the same standard.`:'Nice work. Keep asking the tough questions, and check whether the other reports you rely on meet the same standard.');C.textContent='Tell us about another challenge'}
-else{say('This report is asking a lot of your team','That is useful to know, and you can tackle it one step at a time. The suggestions above are a good place to begin. If you would like some help with them, we would be glad to talk it through.');C.textContent='Talk it through with us'}
+else if(good){say('You have a good handle on this report',n?`The foundations look solid, and the ${n===1?'suggestion':'suggestions'} above will tighten up the rest. Keep asking the tough questions, and check whether the other reports you rely on meet the same standard.`:'Nice work. Keep asking the tough questions, and check whether the other reports you rely on meet the same standard.');C.textContent='Tell us about another challenge'}
+else{say('This report is asking a lot of your team','That is useful to know, and you can tackle it one step at a time. The suggestions above are a good place to begin. When you are ready to close the gaps, we would be glad to talk it through.');C.textContent='Talk it through with us'}
 A.className=good?'btn':'btn line';C.className=good?'btn line':'btn';good?$('rc-acts').prepend(A):$('rc-acts').prepend(C);return done};
 let was=show();f.addEventListener('change',()=>{const d=show();if(d&&!was)$('rc').scrollIntoView({block:'nearest',behavior:calm?'auto':'smooth'});was=d});
 A.onclick=()=>{f.reset();was=show();f.scrollIntoView({block:'start',behavior:calm?'auto':'smooth'});f.querySelector('input').focus({preventScroll:true})}}</script>
