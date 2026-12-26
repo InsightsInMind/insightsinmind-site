@@ -1,0 +1,6 @@
+---
+layout: default
+---
+<section class="band"><article class="post"><h1>{{ page.title | escape }}</h1><p class="lead">{{ page.description | escape }}</p><p class="meta">{{ page.author }} · {{ page.date | date: "%B %-d, %Y" }}{% if page.updated %} · Updated {{ page.updated | date: "%B %-d, %Y" }}{% endif %} · {{ site.data.topics[page.topic] }}</p><div class="pic">{% include art.html topic=page.topic %}</div><div class="prose">{{ content }}</div></article></section>
+<section class="band clay"><div class="in split" style="align-items:center"><div><h2>Is this happening in your business?</h2><p class="lead">Tell us which report or process is involved, and we will talk through whether we can help.</p></div><div class="acts" style="margin:0"><a class="btn dark" href="/contact.html">Start a conversation</a><a class="btn line" href="/report-check.html">Take the report check</a></div></div></section>
+{% if page.previous or page.next %}<section class="band"><div class="in"><h2>Keep reading</h2>{% if page.next %}{% include row.html post=page.next %}{% endif %}{% if page.previous %}{% include row.html post=page.previous %}{% endif %}</div></section>{% endif %}

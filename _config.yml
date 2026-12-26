@@ -1,0 +1,19 @@
+title: Insights In Mind
+description: Clear insights — Better decisions
+url: https://insightsinmind.com
+baseurl: ""
+lang: en
+timezone: America/Los_Angeles
+permalink: /insights/:title/
+author:
+  name: Steve Bennett
+logo: /img/logo.svg
+# Posts dated in the future stay off the site until the first build after that date.
+future: false
+plugins: [jekyll-feed, jekyll-sitemap, jekyll-seo-tag]
+feed:
+  path: insights/feed.xml
+defaults:
+  - scope: {path: "", type: posts}
+    values: {layout: post, author: Steve Bennett}
+exclude: [POSTING.md, article-template.md]

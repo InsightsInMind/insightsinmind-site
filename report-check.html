@@ -1,0 +1,20 @@
+---
+layout: default
+title: "Can you trust this report?"
+description: "Five yes-or-no questions to help you decide whether a business report can be trusted, and what to look at first if it can't."
+permalink: /report-check.html
+---
+<section class="band navy sub"><div class="in"><h1>Can you trust the report in front of you?</h1><p>Think of one report your team relies on. Answer five questions about it. Your answers stay on this page and are not saved or sent.</p></div></section>
+<section class="band"><div class="post"><form id="report-check" style="display:block;background:none;border:0;padding:0"><ol class="check5">{% for i in site.data.report_check %}<li><fieldset><legend>{{ i.q }}</legend><div class="yn"><label><input type="radio" name="q{{ forloop.index }}" id="q{{ forloop.index }}y" value="yes">Yes</label><label><input type="radio" name="q{{ forloop.index }}" id="q{{ forloop.index }}n" value="no">No or not sure</label></div><p class="fix"><strong>Where to start:</strong> {{ i.fix }}</p></fieldset></li>{% endfor %}</ol></form>
+<div class="result" id="rc"><div role="status"><h2 id="rc-title">How did your report do?</h2><p class="lead" id="rc-text">Each “no” comes with a first step your team can take on its own.</p></div><div class="acts" id="rc-acts"><button type="button" class="btn line" id="rc-again" hidden>Check another report</button><a class="btn" id="rc-talk" href="/contact.html">Talk it through with us</a></div></div></div></section>
+<script>{const $=i=>document.getElementById(i),f=$('report-check'),L=[...f.querySelectorAll('li')],A=$('rc-again'),C=$('rc-talk'),calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const say=(t,x)=>{$('rc-title').textContent=t;$('rc-text').textContent=x};
+// 0 to 2 "no" answers: first assessment. 3 or more: second assessment.
+const show=()=>{let a=0,n=0;L.forEach(l=>{const v=l.querySelector('input:checked')?.value;l.querySelector('.fix').hidden=v!=='no';if(v){a++;if(v==='no')n++}});
+const done=a===5,good=n<3;$('rc-acts').hidden=!done;A.hidden=!done;
+if(!done)say(a?`${a} of 5 answered`:'Your assessment',a?'Answer the rest to see your assessment.':'Answer the five questions above to see it here.');
+else if(good){say('You have a good handle on this report',n?`The foundations look solid, and the ${n===1?'suggestion':'suggestions'} above will help you tighten up the rest. Keep asking the tough questions, and check whether the other reports you rely on meet the same standard.`:'Nice work. Keep asking the tough questions, and check whether the other reports you rely on meet the same standard.');C.textContent='Tell us about another challenge'}
+else{say('This report is asking a lot of your team','That is useful to know, and you can tackle it one step at a time. The suggestions above are a good place to begin. If you would like some help with them, we would be glad to talk it through.');C.textContent='Talk it through with us'}
+A.className=good?'btn':'btn line';C.className=good?'btn line':'btn';good?$('rc-acts').prepend(A):$('rc-acts').prepend(C);return done};
+let was=show();f.addEventListener('change',()=>{const d=show();if(d&&!was)$('rc').scrollIntoView({block:'nearest',behavior:calm?'auto':'smooth'});was=d});
+A.onclick=()=>{f.reset();was=show();f.scrollIntoView({block:'start',behavior:calm?'auto':'smooth'});f.querySelector('input').focus({preventScroll:true})}}</script>

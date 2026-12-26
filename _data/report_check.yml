@@ -1,0 +1,15 @@
+- q: If two people produced this report today, would they get the same numbers?
+  short: Would two people get the same numbers?
+  fix: Have two people produce it separately and compare the steps. The first place they differ is usually an undocumented filter, date range or manual adjustment.
+- q: Can you name the one person who decides how each key measure is defined?
+  short: Does each key measure have one owner?
+  fix: Pick the measure people argue about most. Write its definition in one sentence and agree on who has the final say.
+- q: Do you know which system each number comes from, and when it was last updated?
+  short: Do you know where each number comes from?
+  fix: Add the source and the refresh date to the report itself, so nobody has to ask in the meeting.
+- q: Can the report be finished without anyone correcting it by hand?
+  short: Can it be finished without manual corrections?
+  fix: List every manual correction from the last cycle. The ones that repeat each time are the best candidates to fix at the source.
+- q: If a number were wrong, would something catch it before the meeting?
+  short: Would a wrong number be caught in time?
+  fix: Start with one check, such as comparing the total with the source system before the report goes out.
